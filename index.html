@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lista de Tarefas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 class="title">Tarefas today</h1> 
+
+      <form id="task-form" class="task-form" aria-label="Adicionar nova tarefa">
+        <input
+          id="new-task"
+          type="text"
+          placeholder="O que você precisa fazer?"
+          autocomplete="off"
+          aria-label="Nova tarefa"
+        />
+        <button id="add-task" type="submit" aria-label="Adicionar tarefa">Adicionar</button>
+      </form>
+    </header>
+ 
+    <section class="controls">
+      <div class="filters" role="tablist" aria-label="Filtros">
+        <button class="filter-btn active" data-filter="all" role="tab">Todas</button>
+        <button class="filter-btn" data-filter="pending" role="tab">Pendentes</button>
+        <button class="filter-btn" data-filter="completed" role="tab">Concluídas</button>
+      </div>
+    </section>
+
+    <section class="tasks-section" aria-live="polite">
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message" class="empty-message" hidden></p>
+    </section>
+
+    <footer class="footer">
+        <div id="task-counter" class="counter">0 Não concluidas</div>
+      <div class="footer-actions">
+        <button id="clear-completed" class="danger">Limpar concluídas</button>
+      </div>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
